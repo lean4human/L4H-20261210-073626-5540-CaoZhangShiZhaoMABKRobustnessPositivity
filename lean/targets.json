@@ -24,6 +24,30 @@
           "value": "按照论文的归约，这个标量不等式是得到多方 MABK 自检验最优鲁棒性界所剩的解析步骤。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 6 the complementary block has size 5 or 4. The cube includes coordinates 0 and κ and gives a nonnegative square-root radicand throughout. The paper’s boundary zero for h = 1 is included by the weak inequality.",
+        "correspondence": {
+          "conclusion": "The universally quantified weak inequality λ_T(v) ≥ 0 is the frozen Lean inequality 0 ≤ mabkLambda n T v.",
+          "correspondence": "Relabel Fin n by i ↦ i+1. Choose a permutation sending a complement index to 1, choose the binary string in Remark 2 for that image of T, and transport v along the permutation. All products and coordinate bounds are preserved.",
+          "definitions": "Remark 2 on p. 30 defines the blocks. §A.6 gives κ and the cube. The equality in (S57) gives c and all five terms. The frozen README names the six complementary-block products and Target.lean expands them.",
+          "hypotheses": "The source’s h ≤ d follows from n ≥ 6 and h in {1,2}. Each real coordinate lies in the closed interval from 0 to κ. The requirement that the source index set omit 1 is removed by a common permutation of blocks and coordinates.",
+          "reviewer": "site-review-bpo297MMqwTOEDs2YU9sYL_fqvUlh6E4GJEdzBOxdic",
+          "scope": "The proposition records the two scalar cases that remain open in the cited v1. The paper establishes the other block-size cases and supplies the implication to optimal robustness. The fixed TrureTuring citation proves the frozen scalar proposition.",
+          "source_statement": "Supplemental Material §C Case 3, pp. 38–39, asks for nonnegativity of the (S57) scalar on the whole cube for h = 1,2. The open range n ≥ 6 is explicit before Table II on p. 39."
+        },
+        "dependencies": "The target uses Mathlib finite-set products and complement, real arithmetic and Real.sqrt. Remark 2, §A.6 and the equality in (S57) are the source dependencies. The later proof citation is a separate solution artifact.",
+        "domains": "The domain consists of natural dimensions n at least six, finite subsets of Fin n with sizes one or two and real functions on Fin n bounded coordinatewise by the two closed endpoints.",
+        "evidence": {
+          "audit_sha256": "f22ab3ba59cab09183f958dde5936f75154662db571acf4e1fd933a8731c4104",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0efd6e053cdd55a76480dcaef0260456e95acbba01123060b8031db0af52ad0d"
+        },
+        "nonvacuity": "At n = 6 both block sizes occur and the zero vector lies in the cube, giving a scalar value of 1. Both cardinalities and the closed domain thus admit concrete inputs.",
+        "preparer": "site-publication-5001bdbd433b5bbbb188a9a02455171aedc63ff8",
+        "reviewer": "site-review-bpo297MMqwTOEDs2YU9sYL_fqvUlh6E4GJEdzBOxdic",
+        "source_sha256": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35",
+        "target_digest": "a7cb9f4d2b520f248746d301c7a6919024f03f343aa54a23cf6495f87c311981"
+      },
       "source": {
         "authors": [
           "Shen Cao",
@@ -37,7 +61,7 @@
         "revision": "5001bdbd433b5bbbb188a9a02455171aedc63ff8",
         "sha256": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a7cb9f4d2b520f248746d301c7a6919024f03f343aa54a23cf6495f87c311981"
     }
   }
