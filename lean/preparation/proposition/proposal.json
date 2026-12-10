@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set $\\kappa=1-1/\\sqrt{2}$ and $c=(1+\\sqrt{2})/\\sqrt{2}$.",
+      "id": "constants",
+      "lean_fragment": "noncomputable def mabkKappa : ℝ := 1 - 1 / Real.sqrt 2\n\n/-- The scalar expression in equation (S57) of arXiv:2608.30851v1. -/\nnoncomputable def mabkLambda (n : ℕ) (T : Finset (Fin n)) (v : Fin n → ℝ) : ℝ :=\n  let c := (1 + Real.sqrt 2) / Real.sqrt 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be an integer with $n\\ge 6$. Let $T\\subseteq\\{1,\\ldots,n\\}$ have size $1$ or $2$, and let $J=\\{1,\\ldots,n\\}\\setminus T$.",
+      "id": "dimension-and-blocks",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 6 ≤ n → ∀ T : Finset (Fin n),\n  (T.card = 1 ∨ T.card = 2) → ∀ v : Fin n → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $v_i$ is real and satisfies $0\\le v_i\\le\\kappa$.",
+      "id": "real-cube",
+      "lean_fragment": "∀ v : Fin n → ℝ,\n  (∀ i, 0 ≤ v i ∧ v i ≤ mabkKappa)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_E&=\\prod_{i\\in E}(1-cv_i), & B_E&=\\prod_{i\\in E}(cv_i),",
+      "id": "linear-block-products",
+      "lean_fragment": "    + Real.sqrt 2 * ((∏ j ∈ T, (1 - c * v j)) * (∏ j ∈ Tᶜ, c * v j)\n      + (∏ j ∈ T, c * v j) * (∏ j ∈ Tᶜ, (1 - c * v j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X_E&=\\prod_{i\\in E}(1-v_i)^2, & Y_E&=\\prod_{i\\in E}v_i(2-v_i),",
+      "id": "squared-block-products",
+      "lean_fragment": "    - (Real.sqrt 2 + 1) ^ 2 *\n      ((∏ j ∈ T, (1 - v j) ^ 2) * (∏ j ∈ Tᶜ, v j * (2 - v j))\n      + (∏ j ∈ T, v j * (2 - v j)) * (∏ j ∈ Tᶜ, (1 - v j) ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_E&=\\prod_{i\\in E}(1-cv_i)(1-v_i), &\nV_E&=\\prod_{i\\in E}(cv_i)\\sqrt{2v_i-v_i^2}.",
+      "id": "square-root-block-products",
+      "lean_fragment": "    + (2 + Real.sqrt 2) *\n      ((∏ j ∈ T, (1 - c * v j) * (1 - v j)) *\n          (∏ j ∈ Tᶜ, c * v j * Real.sqrt (2 * v j - v j ^ 2))\n      + (∏ j ∈ T, c * v j * Real.sqrt (2 * v j - v j ^ 2)) *\n          (∏ j ∈ Tᶜ, (1 - c * v j) * (1 - v j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lambda_T(v) ={}& 1 + c^n\\prod_{i=1}^n v_i(1-cv_i)\\\\\n&+\\sqrt{2}\\,(A_T B_J+B_T A_J)\\\\\n&-(\\sqrt{2}+1)^2(X_T Y_J+Y_T X_J)\\\\\n&+(2+\\sqrt{2})(U_T V_J+V_T U_J).",
+      "id": "five-term-scalar",
+      "lean_fragment": "  1 + c ^ n * (∏ j : Fin n, v j * (1 - c * v j))\n    + Real.sqrt 2 * ((∏ j ∈ T, (1 - c * v j)) * (∏ j ∈ Tᶜ, c * v j)\n      + (∏ j ∈ T, c * v j) * (∏ j ∈ Tᶜ, (1 - c * v j)))\n    - (Real.sqrt 2 + 1) ^ 2 *\n      ((∏ j ∈ T, (1 - v j) ^ 2) * (∏ j ∈ Tᶜ, v j * (2 - v j))\n      + (∏ j ∈ T, v j * (2 - v j)) * (∏ j ∈ Tᶜ, (1 - v j) ^ 2))\n    + (2 + Real.sqrt 2) *\n      ((∏ j ∈ T, (1 - c * v j) * (1 - v j)) *\n          (∏ j ∈ Tᶜ, c * v j * Real.sqrt (2 * v j - v j ^ 2))\n      + (∏ j ∈ T, c * v j * Real.sqrt (2 * v j - v j ^ 2)) *\n          (∏ j ∈ Tᶜ, (1 - c * v j) * (1 - v j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\lambda_T(v)\\ge 0$ for every such $n$ and $T$ and every $v\\in[0,\\kappa]^n$.",
+      "id": "universal-nonnegativity",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 6 ≤ n → ∀ T : Finset (Fin n),\n  (T.card = 1 ∨ T.card = 2) → ∀ v : Fin n → ℝ,\n  (∀ i, 0 ≤ v i ∧ v i ≤ mabkKappa) → 0 ≤ mabkLambda n T v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5001bdbd433b5bbbb188a9a02455171aedc63ff8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition formalizes the five-term inequality on the entire real cube. The pinned TrureTuring theorem supplies one proof covering both block sizes and every admissible dimension.",
+      "credit": "Shen Cao, Xingjian Zhang, Fei Shi and Qi Zhao derived the scalar reduction and stated the two open cases with numerical evidence in arXiv:2608.30851v1. The subsequent formal proof is credited to TrureTuring.",
+      "motivation": "In the paper’s reduction of optimal robustness for multipartite MABK self-testing, analytic positivity for block sizes one and two is the final scalar requirement for n at least six.",
+      "statement": "Set $\\kappa=1-1/\\sqrt{2}$ and $c=(1+\\sqrt{2})/\\sqrt{2}$. Let $n$ be an integer with $n\\ge 6$. Let $T\\subseteq\\{1,\\ldots,n\\}$ have size $1$ or $2$, and let $J=\\{1,\\ldots,n\\}\\setminus T$. Each $v_i$ is real and satisfies $0\\le v_i\\le\\kappa$. For each block $E$ equal to $T$ or $J$, define\n\n$$\n\\begin{aligned}\nA_E&=\\prod_{i\\in E}(1-cv_i), & B_E&=\\prod_{i\\in E}(cv_i),\\\\\nX_E&=\\prod_{i\\in E}(1-v_i)^2, & Y_E&=\\prod_{i\\in E}v_i(2-v_i),\\\\\nU_E&=\\prod_{i\\in E}(1-cv_i)(1-v_i), &\nV_E&=\\prod_{i\\in E}(cv_i)\\sqrt{2v_i-v_i^2}.\n\\end{aligned}\n$$\n\nWith this notation, the scalar expression $\\lambda_{\\vec a}$ in equation (S57) is\n\n$$\n\\begin{aligned}\n\\lambda_T(v) ={}& 1 + c^n\\prod_{i=1}^n v_i(1-cv_i)\\\\\n&+\\sqrt{2}\\,(A_T B_J+B_T A_J)\\\\\n&-(\\sqrt{2}+1)^2(X_T Y_J+Y_T X_J)\\\\\n&+(2+\\sqrt{2})(U_T V_J+V_T U_J).\n\\end{aligned}\n$$\n\nProve that $\\lambda_T(v)\\ge 0$ for every such $n$ and $T$ and every $v\\in[0,\\kappa]^n$.",
+      "title": "Cao–Zhang–Shi–Zhao conjecture on MABK robustness positivity for block sizes one and two"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题精确保留五项表达式及整个闭实数立方体上的全称不等式。固定的 TrureTuring 定理同时涵盖两个块大小和每个允许的维数。",
+      "credit": "Shen Cao、Xingjian Zhang、Fei Shi 和 Qi Zhao在 arXiv:2608.30851v1 中完成标量归约并据数值证据提出猜想。后续标量形式化证明归功于 TrureTuring。",
+      "motivation": "论文把多方 MABK 自检验的最优鲁棒性归约为标量非负性。参与方数至少为六时，单元素块和双元素块是剩下的两个解析情形。",
+      "statement": "令 $\\kappa=1-1/\\sqrt{2}$，$c=(1+\\sqrt{2})/\\sqrt{2}$。设 $n$ 为整数且 $n\\ge 6$。取 $T\\subseteq\\{1,\\ldots,n\\}$，满足 $|T|=1$ 或 $|T|=2$，并令 $J=\\{1,\\ldots,n\\}\\setminus T$。每个 $v_i$ 都是实数，且 $0\\le v_i\\le\\kappa$。对 $E=T$ 和 $E=J$ 分别定义\n\n$$\n\\begin{aligned}\nA_E&=\\prod_{i\\in E}(1-cv_i), & B_E&=\\prod_{i\\in E}(cv_i),\\\\\nX_E&=\\prod_{i\\in E}(1-v_i)^2, & Y_E&=\\prod_{i\\in E}v_i(2-v_i),\\\\\nU_E&=\\prod_{i\\in E}(1-cv_i)(1-v_i), &\nV_E&=\\prod_{i\\in E}(cv_i)\\sqrt{2v_i-v_i^2}.\n\\end{aligned}\n$$\n\n式 (S57) 中的标量表达式 $\\lambda_{\\vec a}$ 可写成\n\n$$\n\\begin{aligned}\n\\lambda_T(v) ={}& 1 + c^n\\prod_{i=1}^n v_i(1-cv_i)\\\\\n&+\\sqrt{2}\\,(A_T B_J+B_T A_J)\\\\\n&-(\\sqrt{2}+1)^2(X_T Y_J+Y_T X_J)\\\\\n&+(2+\\sqrt{2})(U_T V_J+V_T U_J).\n\\end{aligned}\n$$\n\n证明对所有满足上述条件的 $n$、$T$ 及每个 $v\\in[0,\\kappa]^n$，都有 $\\lambda_T(v)\\ge 0$。",
+      "title": "MABK 自检验最优鲁棒性的单元素块与双元素块非负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073626-5540-CaoZhangShiZhaoMABKRobustnessPositivity",
+  "review_scope": {
+    "boundary_cases": "At n = 6 the complementary block has size 5 or 4. The cube includes coordinates 0 and κ and gives a nonnegative square-root radicand throughout. The paper’s boundary zero for h = 1 is included by the weak inequality.",
+    "correspondence": {
+      "conclusion": "The universally quantified weak inequality λ_T(v) ≥ 0 is the frozen Lean inequality 0 ≤ mabkLambda n T v.",
+      "correspondence": "Relabel Fin n by i ↦ i+1. Choose a permutation sending a complement index to 1, choose the binary string in Remark 2 for that image of T, and transport v along the permutation. All products and coordinate bounds are preserved.",
+      "definitions": "Remark 2 on p. 30 defines the blocks. §A.6 gives κ and the cube. The equality in (S57) gives c and all five terms. The frozen README names the six complementary-block products and Target.lean expands them.",
+      "hypotheses": "The source’s h ≤ d follows from n ≥ 6 and h in {1,2}. Each real coordinate lies in the closed interval from 0 to κ. The requirement that the source index set omit 1 is removed by a common permutation of blocks and coordinates.",
+      "reviewer": "site-review-bpo297MMqwTOEDs2YU9sYL_fqvUlh6E4GJEdzBOxdic",
+      "scope": "The proposition records the two scalar cases that remain open in the cited v1. The paper establishes the other block-size cases and supplies the implication to optimal robustness. The fixed TrureTuring citation proves the frozen scalar proposition.",
+      "source_statement": "Supplemental Material §C Case 3, pp. 38–39, asks for nonnegativity of the (S57) scalar on the whole cube for h = 1,2. The open range n ≥ 6 is explicit before Table II on p. 39."
+    },
+    "dependencies": "The target uses Mathlib finite-set products and complement, real arithmetic and Real.sqrt. Remark 2, §A.6 and the equality in (S57) are the source dependencies. The later proof citation is a separate solution artifact.",
+    "domains": "The domain consists of natural dimensions n at least six, finite subsets of Fin n with sizes one or two and real functions on Fin n bounded coordinatewise by the two closed endpoints.",
+    "nonvacuity": "At n = 6 both block sizes occur and the zero vector lies in the cube, giving a scalar value of 1. Both cardinalities and the closed domain thus admit concrete inputs.",
+    "preparer": "site-publication-5001bdbd433b5bbbb188a9a02455171aedc63ff8",
+    "reviewer": "site-review-bpo297MMqwTOEDs2YU9sYL_fqvUlh6E4GJEdzBOxdic",
+    "source_sha256": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35",
+    "target_digest": "a7cb9f4d2b520f248746d301c7a6919024f03f343aa54a23cf6495f87c311981"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shen Cao",
+      "Xingjian Zhang",
+      "Fei Shi",
+      "Qi Zhao"
+    ],
+    "locator": "Supplemental Material, §C, “Efficient Verification of Optimal Lower Bound.” Equation (S57), p. 37. Case 3, pp. 38–39, with the conjecture in the paragraph immediately before Table II on p. 39.",
+    "path": "README.md",
+    "prior_credit": "Cao, Zhang, Shi, and Zhao derived the scalar reduction and gave numerical evidence for the cases $h=1,2$. The fixed TrureTuring theorem proves the scalar inequality throughout the cube in both cases.",
+    "revision": "5001bdbd433b5bbbb188a9a02455171aedc63ff8",
+    "sha256": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35"
+  },
+  "source_digest": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35",
+  "sources": {
+    "README.md": {
+      "sha256": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nnoncomputable def mabkKappa : ℝ := 1 - 1 / Real.sqrt 2\n\n/-- The scalar expression in equation (S57) of arXiv:2608.30851v1. -/\nnoncomputable def mabkLambda (n : ℕ) (T : Finset (Fin n)) (v : Fin n → ℝ) : ℝ :=\n  let c := (1 + Real.sqrt 2) / Real.sqrt 2\n  1 + c ^ n * (∏ j : Fin n, v j * (1 - c * v j))\n    + Real.sqrt 2 * ((∏ j ∈ T, (1 - c * v j)) * (∏ j ∈ Tᶜ, c * v j)\n      + (∏ j ∈ T, c * v j) * (∏ j ∈ Tᶜ, (1 - c * v j)))\n    - (Real.sqrt 2 + 1) ^ 2 *\n      ((∏ j ∈ T, (1 - v j) ^ 2) * (∏ j ∈ Tᶜ, v j * (2 - v j))\n      + (∏ j ∈ T, v j * (2 - v j)) * (∏ j ∈ Tᶜ, (1 - v j) ^ 2))\n    + (2 + Real.sqrt 2) *\n      ((∏ j ∈ T, (1 - c * v j) * (1 - v j)) *\n          (∏ j ∈ Tᶜ, c * v j * Real.sqrt (2 * v j - v j ^ 2))\n      + (∏ j ∈ T, c * v j * Real.sqrt (2 * v j - v j ^ 2)) *\n          (∏ j ∈ Tᶜ, (1 - c * v j) * (1 - v j)))\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 6 ≤ n → ∀ T : Finset (Fin n),\n  (T.card = 1 ∨ T.card = 2) → ∀ v : Fin n → ℝ,\n  (∀ i, 0 ≤ v i ∧ v i ≤ mabkKappa) → 0 ≤ mabkLambda n T v\n",
+    "state": "preparing",
+    "target_digest": "a7cb9f4d2b520f248746d301c7a6919024f03f343aa54a23cf6495f87c311981"
+  },
+  "target_id": "proposition"
+}

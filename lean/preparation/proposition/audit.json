@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both 0 and κ are included in the coordinate domain. The coefficient c is finite and positive at these values.",
+      "clause": "constants",
+      "conclusion": "The endpoint determines the closed coordinate domain and the coefficient c carries through the equality in (S57).",
+      "definitions": "The Lean definitions give κ = 1 − 1/√2 and c = (1 + √2)/√2, exactly the cube endpoint and coefficient in the frozen sentence.",
+      "dependencies": "The constants use Mathlib real arithmetic and its Real.sqrt. A.6 supplies κ and §C (S57) supplies c.",
+      "hypotheses": "The square root is the positive real square root of 2, so both divisions have a nonzero denominator.",
+      "nonvacuity": "Since √2 > 1, the interval has positive length and the zero vector belongs to the cube for any dimension.",
+      "quantifiers": "The same two real constants are used for every admissible dimension, block and coordinate.",
+      "scope_and_credit": "These constants belong to the original authors’ optimized-parameter scalar reduction. The TrureTuring declaration uses the same constants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the complement sizes are 5 and 4 for h = 1 and h = 2 respectively, so both blocks are present.",
+      "clause": "dimension-and-blocks",
+      "conclusion": "Each one- or two-element block and its complementary block are covered by the scalar inequality.",
+      "definitions": "Fin n is relabeled to the paper’s indices by i ↦ i+1. Finset complement Tᶜ is relative to this finite universe.",
+      "dependencies": "Remark 2 defines T_a by one independent parity condition for each index from 2 to n. Permute an element of J to index 1 and transport the coordinates through the same permutation.",
+      "hypotheses": "The lower dimension bound is 6. The exact disjunction on the cardinality of T gives h = 1 or h = 2. Thus d = n − h ≥ h follows.",
+      "nonvacuity": "At n = 6, the sets {1} and {1,2} in the paper’s indexing witness both allowed cardinalities.",
+      "quantifiers": "The proposition is universal in n first and then in the finite subset T. J is uniquely determined by T.",
+      "scope_and_credit": "The paper groups these two cardinalities in Case 3. Relabeling preserves the cube and all products, so the frozen formulation covers the same two cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substitution v = 1 − sin(θ+π/4) sends θ = 0 to κ and θ = π/4 to 0. Its range is the full closed interval.",
+      "clause": "real-cube",
+      "conclusion": "The obligation is stated over the whole cube, including all boundary faces and all interior points.",
+      "definitions": "A function Fin n → ℝ is an n-tuple of real numbers. The coordinatewise conjunction represents membership of the closed cube.",
+      "dependencies": "The coordinate predicate uses the frozen mabkKappa value. Surjectivity of the paper’s continuous monotone angle substitution justifies the cube interpretation.",
+      "hypotheses": "Each coordinate lies between 0 and κ inclusively, matching the range of the angle substitution on p. 30.",
+      "nonvacuity": "The constant zero assignment is in the cube for each allowed n and T. The constant κ assignment also satisfies both weak inequalities.",
+      "quantifiers": "For each admissible n and T, every real assignment v is admitted when every coordinate satisfies both bounds.",
+      "scope_and_credit": "The original paper gives the full cube and uses within-block ordering to describe a fundamental domain for numerical verification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At v_i = 0 the factors are 1 and 0. At v_i = κ they are both 1/2 because cκ = 1/2.",
+      "clause": "linear-block-products",
+      "conclusion": "The coefficient √2 multiplies the sum A_T B_J + B_T A_J, with one factor of each kind in both summands.",
+      "definitions": "A_E multiplies the factors 1 − c v_i and B_E multiplies c v_i. Lean expands the T and Tᶜ products separately.",
+      "dependencies": "Mathlib finite products over Finset implement the indexed multiplication. J is expanded as Tᶜ relative to Fin n.",
+      "hypotheses": "The indices and v assignments use the one- or two-element block and the coordinate domain already fixed in the statement.",
+      "nonvacuity": "Both blocks have elements in the allowed dimensions. The stated product definitions give finite real values throughout the cube.",
+      "quantifiers": "Each product is over every index in its indicated block E, with the same definition used for T and its complement.",
+      "scope_and_credit": "These are abbreviations for the coefficient-√2 line of the equality in the original (S57).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At v_i = 0 the factors for X and Y are 1 and 0. At κ they are both 1/2.",
+      "clause": "squared-block-products",
+      "conclusion": "The term is the subtraction of (√2 + 1)² times X_T Y_J + Y_T X_J, matching the equality in (S57).",
+      "definitions": "X_E uses (1 − v_i) squared and Y_E uses the factor v_i(2 − v_i) under the same product.",
+      "dependencies": "The Lean term uses real powers and two complementary finite products. The factor v_i(2 − v_i) equals 2 v_i − v_i².",
+      "hypotheses": "The coordinates are real and lie in [0,κ] with κ < 1. All factors are defined and take their intended real values.",
+      "nonvacuity": "Every admissible coordinate yields both factors. The expression is defined at the zero vector and at points with all coordinates positive.",
+      "quantifiers": "For each E equal to T or J, the two products range over all i in E.",
+      "scope_and_credit": "The paper’s two squared-factor cross terms are preserved with their common negative coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radicand is 0 at v_i = 0 and 1/2 at v_i = κ. The principal real square root applies at both endpoints.",
+      "clause": "square-root-block-products",
+      "conclusion": "The coefficient 2 + √2 multiplies U_T V_J + V_T U_J with the same block order and radicand as in (S57).",
+      "definitions": "U_E multiplies (1 − c v_i)(1 − v_i). V_E multiplies c v_i times the real square root of 2 v_i − v_i².",
+      "dependencies": "Mathlib Real.sqrt supplies the nonnegative root and the finite products retain the full pointwise factors inside each block.",
+      "hypotheses": "Since 0 ≤ v_i ≤ κ < 1, the radicand v_i(2 − v_i) is nonnegative at every coordinate.",
+      "nonvacuity": "The square-root factors are defined on the entire cube, including both endpoint assignments permitted by the hypotheses.",
+      "quantifiers": "For E equal to either T or J, each square root and both other factors depend on the same index i in that block.",
+      "scope_and_credit": "The abbreviations preserve the final positive pair of the original five-term equality in (S57).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At v = 0 every product containing a v factor over either nonempty block vanishes, leaving the constant 1.",
+      "clause": "five-term-scalar",
+      "conclusion": "The equality in (S57) has five terms with signs plus, plus, plus, minus, plus, and the frozen Lean body has the same coefficients and pairings.",
+      "definitions": "The first two terms are 1 and c to the power n times the full product of v_i(1 − c v_i). The other terms expand the six block products.",
+      "dependencies": "The paper’s index relabeling preserves the full product and each complementary-block product. The cube is invariant under this relabeling.",
+      "hypotheses": "The scalar uses the optimized constants and complementary blocks of the source. Every square root is real on the closed cube.",
+      "nonvacuity": "An admissible input exists in each of the two block cases, and both give the displayed scalar value at the zero vector.",
+      "quantifiers": "The scalar is evaluated at the same n, the chosen T, and the entire real vector v. Its second term ranges over all n indices.",
+      "scope_and_credit": "The frozen definition encodes the equality defining λ in (S57). The subsequent estimates in (S57) are bounds used by the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint faces are included by the weak bounds. The source records an attained zero in the one-element case, so the weak conclusion is essential.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "The target is 0 ≤ mabkLambda n T v, equivalent to λ_T(v) ≥ 0. Both block cases are asserted over the complete cube.",
+      "definitions": "The paper writes λ with the binary-string index. The relabeled frozen λ_T is the same five-term function of the two index blocks.",
+      "dependencies": "Remark 2 and (S57) identify the expression and the domain. The fixed TrureTuring result has the same proposition after unfolding its definitions.",
+      "hypotheses": "The n bound, the cardinality disjunction and the two weak coordinate inequalities are the premises in the frozen Lean proposition.",
+      "nonvacuity": "For each n ≥ 6 both block sizes exist and v = 0 satisfies every coordinate bound. There are admissible inputs for both branches.",
+      "quantifiers": "For every natural n at least 6, each T of cardinality one or two and each bounded real vector v, the same inequality is required.",
+      "scope_and_credit": "Cao, Zhang, Shi and Zhao posed the open scalar conjecture before Table II. TrureTuring supplies the later formal proof of this same scalar claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0efd6e053cdd55a76480dcaef0260456e95acbba01123060b8031db0af52ad0d",
+  "repository": "lean4human/L4H-20261210-073626-5540-CaoZhangShiZhaoMABKRobustnessPositivity",
+  "reviewer_operation": "site-review-bpo297MMqwTOEDs2YU9sYL_fqvUlh6E4GJEdzBOxdic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited README clauses cover the two constants, all dimension and block restrictions, the coordinatewise closed real cube, the six products, all five signed terms in the equality of (S57) and the final universal weak inequality. The claims in §C pp. 38–39 and the definitions in §A p. 30 give the same obligations after relabeling Fin n, transporting coordinates and identifying the unique complementary block. The manuscript’s template text supplies workspace instructions. The operator implication, the cases established in the paper and the numerical minima are distinct from the submitted scalar proof obligation.",
+  "source_digest": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35",
+  "target_id": "proposition"
+}
