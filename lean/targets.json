@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073626-5540-CaoZhangShiZhaoMABKRobustnessPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $\\kappa=1-1/\\sqrt{2}$ and $c=(1+\\sqrt{2})/\\sqrt{2}$. Let $n$ be an integer with $n\\ge 6$. Let $T\\subseteq\\{1,\\ldots,n\\}$ have size $1$ or $2$, and let $J=\\{1,\\ldots,n\\}\\setminus T$. Each $v_i$ is real and satisfies $0\\le v_i\\le\\kappa$. For each block $E$ equal to $T$ or $J$, define\n\n$$\n\\begin{aligned}\nA_E&=\\prod_{i\\in E}(1-cv_i), & B_E&=\\prod_{i\\in E}(cv_i),\\\\\nX_E&=\\prod_{i\\in E}(1-v_i)^2, & Y_E&=\\prod_{i\\in E}v_i(2-v_i),\\\\\nU_E&=\\prod_{i\\in E}(1-cv_i)(1-v_i), &\nV_E&=\\prod_{i\\in E}(cv_i)\\sqrt{2v_i-v_i^2}.\n\\end{aligned}\n$$\n\nWith this notation, the scalar expression $\\lambda_{\\vec a}$ in equation (S57) is\n\n$$\n\\begin{aligned}\n\\lambda_T(v) ={}& 1 + c^n\\prod_{i=1}^n v_i(1-cv_i)\\\\\n&+\\sqrt{2}\\,(A_T B_J+B_T A_J)\\\\\n&-(\\sqrt{2}+1)^2(X_T Y_J+Y_T X_J)\\\\\n&+(2+\\sqrt{2})(U_T V_J+V_T U_J).\n\\end{aligned}\n$$\n\nProve that $\\lambda_T(v)\\ge 0$ for every such $n$ and $T$ and every $v\\in[0,\\kappa]^n$.",
+          "title": "Cao–Zhang–Shi–Zhao conjecture on MABK robustness positivity for block sizes one and two",
+          "value": "In the paper’s reduction, this scalar inequality is the remaining analytic step for the sharp robustness bound in multipartite MABK self-testing."
+        },
+        "zh": {
+          "statement": "令 $\\kappa=1-1/\\sqrt{2}$，$c=(1+\\sqrt{2})/\\sqrt{2}$。设 $n$ 为整数且 $n\\ge 6$。取 $T\\subseteq\\{1,\\ldots,n\\}$，满足 $|T|=1$ 或 $|T|=2$，并令 $J=\\{1,\\ldots,n\\}\\setminus T$。每个 $v_i$ 都是实数，且 $0\\le v_i\\le\\kappa$。对 $E=T$ 和 $E=J$ 分别定义\n\n$$\n\\begin{aligned}\nA_E&=\\prod_{i\\in E}(1-cv_i), & B_E&=\\prod_{i\\in E}(cv_i),\\\\\nX_E&=\\prod_{i\\in E}(1-v_i)^2, & Y_E&=\\prod_{i\\in E}v_i(2-v_i),\\\\\nU_E&=\\prod_{i\\in E}(1-cv_i)(1-v_i), &\nV_E&=\\prod_{i\\in E}(cv_i)\\sqrt{2v_i-v_i^2}.\n\\end{aligned}\n$$\n\n式 (S57) 中的标量表达式 $\\lambda_{\\vec a}$ 可写成\n\n$$\n\\begin{aligned}\n\\lambda_T(v) ={}& 1 + c^n\\prod_{i=1}^n v_i(1-cv_i)\\\\\n&+\\sqrt{2}\\,(A_T B_J+B_T A_J)\\\\\n&-(\\sqrt{2}+1)^2(X_T Y_J+Y_T X_J)\\\\\n&+(2+\\sqrt{2})(U_T V_J+V_T U_J).\n\\end{aligned}\n$$\n\n证明对所有满足上述条件的 $n$、$T$ 及每个 $v\\in[0,\\kappa]^n$，都有 $\\lambda_T(v)\\ge 0$。",
+          "title": "MABK 自检验最优鲁棒性的单元素块与双元素块非负性猜想",
+          "value": "按照论文的归约，这个标量不等式是得到多方 MABK 自检验最优鲁棒性界所剩的解析步骤。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shen Cao",
+          "Xingjian Zhang",
+          "Fei Shi",
+          "Qi Zhao"
+        ],
+        "locator": "Supplemental Material, §C, “Efficient Verification of Optimal Lower Bound.” Equation (S57), p. 37. Case 3, pp. 38–39, with the conjecture in the paragraph immediately before Table II on p. 39.",
+        "path": "README.md",
+        "prior_credit": "Cao, Zhang, Shi, and Zhao derived the scalar reduction and gave numerical evidence for the cases $h=1,2$. The fixed TrureTuring theorem proves the scalar inequality throughout the cube in both cases.",
+        "revision": "5001bdbd433b5bbbb188a9a02455171aedc63ff8",
+        "sha256": "534ff17f15aa82e713cf8dae00cbff649f9de4169b8108c854e93ce5c4c36b35"
+      },
+      "state": "preparing",
+      "target_digest": "a7cb9f4d2b520f248746d301c7a6919024f03f343aa54a23cf6495f87c311981"
+    }
+  }
 }
